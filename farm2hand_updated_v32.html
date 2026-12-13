@@ -1729,8 +1729,21 @@ const SF=[['A. Thời tiết nắng nóng',[['Cảnh báo',['Say nắng, say nó
 const CK=['Nước uống','Mũ hoặc nón','Kem chống nắng','Áo mưa hoặc áo khoác','Giày phù hợp','Thuốc cá nhân','Thuốc chống côn trùng','Thông tin liên hệ khẩn cấp','Thông tin dị ứng thực phẩm (nếu có)'];
 const ul2=a=>a.every(x=>x.length<48)?`<div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:`<p>${a.map(x=>x.replace(/\.$/,'')).join('. ')}.</p>`;
 const gBody=k=>k=='guide'?CN.map(([h,p,l])=>`<h3>${h.replace(/^[A-G]\. /,'')}</h3>${(p||[]).map(x=>`<p>${x}</p>`).join('')}${l?ul2(l):''}`).join('')+'<p class="dis">Nội dung được diễn đạt lại, tham khảo ý tưởng từ bài viết của <a href="https://vinpearl.com/vi/kham-pha-nhung-diem-du-lich-nong-nghiep-thu-hut-du-khach-nhat-hien-nay" target="_blank" rel="noopener">Vinpearl</a>.</p>':SF.map(([h,g])=>`<h3>${h.replace(/^[A-G]\. /,'')}</h3>${g.map(([l,a])=>`<div class="ib${/Cảnh báo|nguy hiểm/.test(l)?' warn':''}"><h4>${l}</h4>${ul2(a)}</div>`).join('')}`).join('')+`<h3>Danh sách chuẩn bị trước chuyến đi</h3>${CK.map((x,i)=>`<label class="ck"><input type="checkbox" data-ck="${i}"${sg('vat_ck',{})[i]?' checked':''}> ${x}</label>`).join('')}<p class="dis">Nội dung chỉ mang tính hướng dẫn phòng ngừa và sơ cứu cơ bản, không thay thế tư vấn hoặc điều trị y tế chuyên môn.</p>`;
-const GC=[['guide','Cẩm nang','Du lịch nông nghiệp là gì, các loại hình trải nghiệm, mùa vụ và cách chuẩn bị cho chuyến đi.',HERO[1],GR[0],'<path d="M8 12h20a4 4 0 0 1 4 4v38a4 4 0 0 0-4-4H8zM56 12H36a4 4 0 0 0-4 4v38a4 4 0 0 1 4-4h20z"/>'],['safe','Hành trình an toàn','Phòng tránh nắng nóng, dị ứng thực phẩm, côn trùng, hóa chất và tai nạn khi tham quan nông trại.',HERO[3],GR[2],'<path d="M32 6l20 8v16c0 14-9 22-20 28C21 52 12 44 12 30V14z"/><path d="M32 22v18M23 31h18"/>']];
-const guideSec=()=>sec('Cẩm nang du lịch nông nghiệp',`<div class="gcards">${GC.map(c=>`<article class="card gc" tabindex="0" role="button" data-gd="${c[0]}"><div class="img" style="background:${c[4]}"><svg class="ic" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#fff" stroke-width="3">${c[5]}</svg>${IMG(c[3],c[1])}</div><div class="cb"><h3>${c[1]}</h3><p>${c[2]}</p><span class="btn s">Xem nội dung</span></div></article>`).join('')}</div>`);
+const GC=[
+  ['guide','Cẩm nang','Du lịch nông nghiệp là gì, các loại hình trải nghiệm, mùa vụ và cách chuẩn bị cho chuyến đi.',HERO[1],GR[0],'<path d="M8 12h20a4 4 0 0 1 4 4v38a4 4 0 0 0-4-4H8zM56 12H36a4 4 0 0 0-4 4v38a4 4 0 0 1 4-4h20z"/>',[
+    'Hiểu đúng về du lịch nông nghiệp và giá trị trải nghiệm tại nhà vườn',
+    'Các mô hình phổ biến: tham quan vườn quả, đồi chè, nông trại công nghệ cao',
+    'Lịch mùa vụ nông sản miền Bắc theo 4 mùa Xuân – Hạ – Thu – Đông',
+    'Gợi ý trang phục, vật dụng cần mang và nguyên tắc du lịch có trách nhiệm'
+  ]],
+  ['safe','Hành trình an toàn','Phòng tránh nắng nóng, dị ứng thực phẩm, côn trùng, hóa chất và tai nạn khi tham quan nông trại.',HERO[3],GR[2],'<path d="M32 6l20 8v16c0 14-9 22-20 28C21 52 12 44 12 30V14z"/><path d="M32 22v18M23 31h18"/>',[
+    'Phòng tránh say nắng, mất nước và giữ ấm khi đi vùng núi cao nhiều sương',
+    'Lưu ý vệ sinh an toàn thực phẩm, trái cây tươi tại vườn và dị ứng cá nhân',
+    'Cách xử lý khi gặp côn trùng, vật nuôi và tránh khu vực phun thuốc bảo vệ thực vật',
+    'Checklist đồ dùng cá nhân thiết yếu & quy tắc an toàn khi thu hoạch'
+  ]]
+];
+const guideSec=()=>sec('Cẩm nang du lịch nông nghiệp',`<div class="gcards">${GC.map(c=>`<article class="card gc" tabindex="0" role="button" data-gd="${c[0]}"><div class="img" style="background:${c[4]}"><svg class="ic" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#fff" stroke-width="3">${c[5]}</svg>${IMG(c[3],c[1])}</div><div class="cb"><h3>${c[1]}</h3><p>${c[2]}</p><ul class="gc-list">${(c[6]||[]).map(x=>`<li>${x}</li>`).join('')}</ul><span class="btn s">Xem nội dung</span></div></article>`).join('')}</div>`);
 const gClose=()=>{document.querySelectorAll('.gm2').forEach(m=>m.remove());document.body.style.overflow=''};
 const gOpen=k=>{gClose();const c=GC.find(x=>x[0]==k),m=document.createElement('div');m.className='md gm2';m.innerHTML=`<div class="mb gb"><button class="cl" data-gc aria-label="Đóng">×</button><h2>${c[1]}</h2><div class="bn" style="background:${c[4]}">${IMG(c[3],c[1])}</div>${gBody(k)}<p><button class="btn" data-gc>Đóng</button></p></div>`;document.body.appendChild(m);document.body.style.overflow='hidden'};
 const RH=R.home,RFv=R.favorites;R.home=()=>RH()+guideSec();R.favorites=()=>RFv()+guideSec();
@@ -7097,13 +7110,6 @@ initReveal();window._spbUpd&&window._spbUpd();
 
   // Gọi Gemini Vision API
   async function runGeminiScan() {
-    const apiKey = loadKey();
-    if (!apiKey) {
-      $('f2hScKeyBox').hidden = false;
-      showErr('Bạn hãy nhập Gemini API Key ở khung trên rồi bấm "Lưu" để AI quét ảnh nhé.');
-      return;
-    }
-
     clearErr();
     $('f2hScPrev').classList.add('scanning');
     $('f2hScSum').hidden = true;
@@ -7128,7 +7134,7 @@ Chỉ trả về JSON hợp lệ (không thêm markdown) theo đúng cấu trúc
 }`;
 
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = 'https://farm2hand-scan.nhoangyenn0307.workers.dev';
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -7282,6 +7288,7 @@ Chỉ trả về JSON hợp lệ (không thêm markdown) theo đúng cấu trúc
 .fb.f2h-mj-btn:hover{
   filter:brightness(1.12);
 }
+#f2hScToggleKey, #f2hScKeyBox { display: none !important; }
 </style>
 
 <script>
@@ -8234,4 +8241,1003 @@ Chỉ trả về JSON hợp lệ (không thêm markdown) theo đúng cấu trúc
 })();
 </script>
 <!-- ===== END ===== -->
+<!-- ===== V33: BỐ CỤC TRANG CHỦ + MÔ HÌNH KIỂU VIDEO + BẢN ĐỒ THEO MÙA + NÔNG SẢN TRONG KHO VIDEO ===== -->
+<style>
+/* 1. Khối Giới thiệu mô hình Tour & Farm (hiệu ứng 2 cột giống video mẫu) */
+.mhv-sec{max-width:1160px;margin:0 auto;padding:42px 20px}
+.mhv-head{text-align:center;margin-bottom:26px}
+.mhv-head h2{margin:0 0 8px;font:700 clamp(24px,3.2vw,34px)/1.25 var(--fh);color:var(--h1)}
+.mhv-head h2 span{color:#D9A026}
+.mhv-head p{margin:0 auto;max-width:660px;font:400 15px/1.6 var(--fs);color:var(--sub)}
+.mhv-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:stretch}
+.mhv-list{display:flex;flex-direction:column;gap:12px}
+.mhv-item{
+  display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;
+  background:var(--cd);border:1.5px solid var(--ln);border-radius:14px;
+  cursor:pointer;text-align:left;font:inherit;color:var(--fg);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.mhv-item:hover,.mhv-item:focus-visible{
+  border-color:#2D6A4F;transform:translateX(4px);box-shadow:0 8px 22px #00000014;outline:none;
+}
+.mhv-item.on{
+  border-color:#1B4332;background:linear-gradient(135deg,#eef6ec,#fffaf0);
+  box-shadow:0 10px 26px #1b433224;transform:translateX(6px);
+}
+:root[data-theme=dark] .mhv-item.on{background:linear-gradient(135deg,#213829,#262d22);border-color:#D9A026}
+.mhv-thumb{
+  position:relative;flex:none;width:62px;height:62px;border-radius:10px;
+  overflow:hidden;background:linear-gradient(135deg,#1B4332,#7fb069);
+}
+.mhv-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.mhv-item.on .mhv-thumb img{transform:scale(1.08)}
+.mhv-itxt{min-width:0;flex:1}
+.mhv-itxt small{
+  display:inline-block;font:700 11px/1.3 var(--fs);letter-spacing:.08em;
+  text-transform:uppercase;color:#b87e0e;margin-bottom:2px;
+}
+.mhv-itxt b{display:block;font:700 16px/1.3 var(--fs);color:var(--h1)}
+.mhv-itxt span{
+  display:-webkit-box;-webkit-line-clamp:1;line-clamp:1;-webkit-box-orient:vertical;
+  overflow:hidden;font:400 13px/1.45 var(--fs);color:var(--sub);margin-top:2px;
+}
+.mhv-stage{
+  position:relative;min-height:420px;border-radius:18px;overflow:hidden;
+  background:#122b20;border:1px solid var(--ln);box-shadow:0 16px 38px #00000024;
+}
+.mhv-slide{
+  position:absolute;inset:0;opacity:0;transform:scale(1.04);pointer-events:none;
+  transition:opacity .5s ease,transform .65s cubic-bezier(.22,.7,.18,1);
+}
+.mhv-slide.on{opacity:1;transform:scale(1);pointer-events:auto}
+.mhv-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhv-slide::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,30,22,.12) 0%,rgba(12,30,22,.35) 45%,rgba(10,24,18,.92) 100%);
+}
+.mhv-num{
+  position:absolute;right:22px;bottom:14px;z-index:2;
+  font:800 clamp(54px,7vw,86px)/1 var(--fh);color:rgba(255,255,255,.22);
+  pointer-events:none;user-select:none;
+}
+.mhv-cap{
+  position:absolute;left:24px;right:24px;bottom:24px;z-index:3;color:#fff;
+  display:flex;flex-direction:column;gap:8px;max-width:84%;
+}
+.mhv-tag{
+  align-self:flex-start;padding:4px 12px;border-radius:999px;
+  background:#D9A026;color:#123526;font:700 12px/1.3 var(--fs);letter-spacing:.05em;text-transform:uppercase;
+}
+.mhv-cap h3{margin:0;font:700 clamp(20px,2.4vw,26px)/1.25 var(--fh);color:#fff}
+.mhv-cap p{margin:0;font:400 14.5px/1.6 var(--fs);color:#eef4ec}
+.mhv-cta{
+  align-self:flex-start;margin-top:6px;padding:9px 18px;border-radius:999px;
+  background:#1B4332;color:#f7d77f;border:1.5px solid #D9A026;
+  font:600 13.5px var(--fs);text-decoration:none;transition:background .2s,transform .2s;
+}
+.mhv-cta:hover{background:#D9A026;color:#123526;transform:translateY(-1px)}
+@media(max-width:860px){
+  .mhv-wrap{grid-template-columns:1fr}
+  .mhv-stage{min-height:320px}
+}
+
+/* 2. Thanh chọn mùa trên Bản đồ & trạng thái Highlight / Xám cho chip nông sản */
+.map-se-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin:0 0 14px;padding:10px 14px;border-radius:14px;
+  background:var(--cd);border:1px solid var(--ln);
+}
+.map-se-bar>b{font:700 13px var(--fs);text-transform:uppercase;letter-spacing:.06em;color:var(--h1);margin-right:4px}
+.map-se-btn{
+  padding:6px 14px;border-radius:999px;border:1px solid var(--ln);
+  background:var(--bg);color:var(--fg);font:600 13px var(--fs);cursor:pointer;
+  transition:all .2s ease;
+}
+.map-se-btn:hover{border-color:var(--g);color:var(--g)}
+.map-se-btn.on{background:#1B4332;color:#f7d77f;border-color:#1B4332;box-shadow:0 4px 12px #1b433233}
+.map-se-note{margin-left:auto;font:400 12.5px var(--fs);color:var(--sub)}
+
+.chip.se-hi{
+  background:linear-gradient(135deg,#e6f4e1,#f8edd0)!important;
+  border:1.5px solid #1B4332!important;
+  color:#123526!important;
+  font-weight:700!important;
+  box-shadow:0 3px 10px rgba(27,67,50,.18);
+}
+.chip.se-hi::before{
+  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#1f7a3e;margin-right:6px;vertical-align:1px;
+}
+.chip.se-off{
+  background:#e5e7eb!important;
+  border-color:#d1d5db!important;
+  color:#9ca3af!important;
+  opacity:.52;
+  filter:grayscale(1);
+  font-weight:400!important;
+}
+:root[data-theme=dark] .chip.se-hi{background:#23442e!important;color:#f7d77f!important;border-color:#D9A026!important}
+:root[data-theme=dark] .chip.se-off{background:#2a2f2a!important;color:#737b73!important;border-color:#3a403a!important}
+
+/* 3. Hiển thị Nông sản nổi bật của mùa này trong Modal Kho Video (giữ nguyên hiệu ứng Accordion) */
+#f2hVlBody .sp-sec{
+  padding:10px 0 22px;margin:0 0 18px;border-bottom:1px solid var(--ln);
+  opacity:1!important;transform:none!important;
+}
+#f2hVlBody .sp-head h2{font-size:22px;margin-bottom:4px}
+#f2hVlBody .sp-acc{min-height:280px}
+</style>
+
+<script>
+(function(){
+  /* ===== A. DỮ LIỆU GIỚI THIỆU MÔ HÌNH TOUR & FARM (HIỆU ỨNG VIDEO MẪU) ===== */
+  const MODEL_SHOWCASE = [
+    {
+      num: '01',
+      badge: 'Mô hình Tour 01',
+      title: 'Tour Trải nghiệm nông sản',
+      sub: 'Khám phá vùng trồng, thưởng thức đặc sản và văn hóa nông nghiệp miền Bắc.',
+      desc: 'Tham quan các vùng nông sản đặc trưng như Mộc Châu, Tà Xùa, Tân Cương, Tam Điệp; tìm hiểu quy trình canh tác, thưởng thức nông sản tươi sạch và nghe câu chuyện làm nông tại bản địa.',
+      img: 'https://storage.googleapis.com/blogvxr-uploads/2025/03/eee8d9a8-vuon-dau-da-lat-88-thanh-mau-5487483-7663938-9066663-6796280-5464856-4517662.jpg',
+      href: '#tours',
+      cta: 'Khám phá Tour trải nghiệm →'
+    },
+    {
+      num: '02',
+      badge: 'Mô hình Tour 02',
+      title: 'Tour Gieo trồng, Thu hoạch & Quyên góp',
+      sub: 'Tự tay gieo trồng và sẻ chia nông sản tới cộng đồng.',
+      desc: 'Trực tiếp xuống vườn gieo hạt, ươm mầm, hái mận hậu, hái dâu tây hoặc sao chè cùng nông hộ; theo dõi cây trồng qua My Farm Journey và có tùy chọn quyên góp nông sản cho trường học, bệnh viện mô hình kết hợp con người và xã hội mang tính nhân văn sâu sắc đậm dấu ấn dân tộc.',
+      img: 'https://scontent.fhan2-4.fna.fbcdn.net/v/t1.15752-9/957869662_1177457911409121_834972095239562377_n.png?stp=dst-png_s640x640&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeH87097nNAuKsbVF4kU_lkW0qQ0anmKheDSpDRqeYqF4LFgkTPlFk_ty2fb6Le7paJqL0gGgLUdBd8QVUD8ZBQx&_nc_ohc=VPSXFLQi_LkQ7kNvwELFzTS&_nc_oc=AdohWGyiB6frXEnACuU9hkmiAybwhDl7VsxMdWjVwBUqycdcU9oMtN89v7592uP7N6zZ-4ADmIzEY0MiXitEQEaI&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fhan2-4.fna&_nc_ss=7a32e&oh=03_Q7cD7AGyiovj0nI4YryHIWWuJoykHVD5MHdFhOVWpD1bjWvkYQ&oe=6B44D61F',
+      href: '#tours',
+      cta: 'Xem các gói gieo trồng →'
+    },
+    {
+      num: '03',
+      badge: 'Mô hình Tour 03',
+      title: 'Tour Gieo trồng và Theo Dõi',
+      sub: 'Tự tay gieo trồng, giám sát chăm sóc, thu hoạch.',
+      desc: 'Trực tiếp xuống vườn gieo hạt, ươm mầm, hái mận hậu, hái dâu tây hoặc sao chè cùng nông hộ; theo dõi cây trồng qua My Farm Journey và có trải nghiệm lại khi đến mùa thu hoạch',
+      img: 'https://bizweb.dktcdn.net/thumb/2048x2048/100/521/346/files/gieo-hat-bachainong-6.jpg?v=1724145909787',
+      href: '#tours',
+      cta: 'Xem các gói gieo trồng →'
+    },
+    {
+      num: '04',
+      badge: 'Mô hình Farm · Visit',
+      title: 'Farm Visit – Tham quan nhà vườn',
+      sub: 'Dạo bước giữa đồi chè, thung lũng mận và vườn trái cây trong ngày.',
+      desc: 'Phù hợp cho chuyến đi ngắn ngày cùng gia đình, học sinh – sinh viên: tham quan cảnh quan nông trại, chụp ảnh check-in, quan sát thực tế mùa vụ và mua đặc sản trực tiếp tại vườn.',
+      img: 'https://mia.vn/media/uploads/blog-du-lich/thuong-thuc-man-hau-moc-chau-dac-san-mien-tay-bac-01-1644636799.jpg',
+      href: '#farm',
+      cta: 'Xem danh sách Farm Visit →'
+    },
+    {
+      num: '05',
+      badge: 'Mô hình Farm · Experience',
+      title: 'Farm Experience – Trải nghiệm thực tế',
+      sub: 'Hóa thân thành nông dân: hái chè, sao trà, thu hoạch quả theo mùa.',
+      desc: 'Hoạt động tương tác sâu cùng nghệ nhân và chủ vườn: tự tay hái búp chè Shan tuyết, thu hoạch dâu tây nhà kính, sơ chế đặc sản địa phương và thưởng thức thành quả ngay tại nông trại.',
+      img: 'https://trathainguyen.net.vn/files/assets/doi-che-thai-nguyen.jpg',
+      href: '#farm',
+      cta: 'Xem Farm Experience →'
+    },
+    {
+      num: '06',
+      badge: 'Mô hình Farm · Stay',
+      title: 'Farm Stay – Lưu trú giữa thiên nhiên',
+      sub: 'Nghỉ dưỡng xanh giữa nông trại, sống chậm cùng nhịp điệu mùa vụ.',
+      desc: 'Lưu trú qua đêm trong không gian nhà vườn yên bình tại Mộc Châu, Hưng Yên, Sa Pa; thức dậy giữa sương sớm, thưởng thức bữa ăn từ nguyên liệu vườn nhà và tái tạo năng lượng.',
+      img: 'https://chimi.com.vn/wp-content/uploads/2020/03/vuon-hoa-chimi-farm-moc-chau.jpg',
+      href: '#farm',
+      cta: 'Khám phá Farm Stay →'
+    }
+  ];
+
+  function buildModelsShowcaseHtml() {
+    return `
+      <section class="mhv-sec rv-up" id="home-models-showcase" aria-label="Giới thiệu mô hình Tour và Farm">
+        <div class="mhv-head">
+          <h2>GIỚI THIỆU MÔ HÌNH <span>TOUR &amp; FARM</span></h2>
+          <p>Di chuột hoặc chọn từng mô hình để khám phá cách Farm2hand kết nối du khách với nông trại và nông sản bản địa miền Bắc.</p>
+        </div>
+        <div class="mhv-wrap" data-mhv>
+          <div class="mhv-list" role="tablist">
+            ${MODEL_SHOWCASE.map((m, i) => `
+              <button type="button" class="mhv-item${i === 0 ? ' on' : ''}" data-mhvi="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}">
+                <span class="mhv-thumb"><img src="${m.img}" alt="${m.title}" loading="lazy" referrerpolicy="no-referrer"></span>
+                <span class="mhv-itxt">
+                  <small>${m.badge}</small>
+                  <b>${m.title}</b>
+                  <span>${m.sub}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="mhv-stage">
+            ${MODEL_SHOWCASE.map((m, i) => `
+              <div class="mhv-slide${i === 0 ? ' on' : ''}" data-mhvs="${i}">
+                <img src="${m.img}" alt="${m.title}" loading="lazy" referrerpolicy="no-referrer">
+                <div class="mhv-num">${m.num}</div>
+                <div class="mhv-cap">
+                  <span class="mhv-tag">${m.badge}</span>
+                  <h3>${m.title}</h3>
+                  <p>${m.desc}</p>
+                  <a class="mhv-cta" href="${m.href}">${m.cta}</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function setActiveModel(wrap, idx) {
+    if (!wrap) return;
+    wrap.dataset.idx = idx;
+    wrap.querySelectorAll('.mhv-item').forEach((b, i) => {
+      const on = i === idx;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    wrap.querySelectorAll('.mhv-slide').forEach((s, i) => {
+      s.classList.toggle('on', i === idx);
+    });
+  }
+
+  document.addEventListener('mouseover', e => {
+    const btn = e.target.closest('.mhv-item[data-mhvi]');
+    if (btn) setActiveModel(btn.closest('[data-mhv]'), Number(btn.dataset.mhvi));
+  });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.mhv-item[data-mhvi]');
+    if (btn) setActiveModel(btn.closest('[data-mhv]'), Number(btn.dataset.mhvi));
+  });
+
+  // Tự chuyển nhẹ khi không rê chuột vào
+  setInterval(() => {
+    const wrap = document.querySelector('[data-mhv]');
+    if (!wrap || wrap.matches(':hover')) return;
+    const cur = Number(wrap.dataset.idx || 0);
+    setActiveModel(wrap, (cur + 1) % MODEL_SHOWCASE.length);
+  }, 4500);
+
+  /* ===== B. BẢN ĐỒ: HIGHLIGHT / LÀM XÁM CHIP NÔNG SẢN THEO MÙA ĐANG XEM ===== */
+  // Quy ước mùa vụ chuẩn cho các nông sản miền Bắc (có thể mở rộng thêm)
+  const PROD_SEASONS = [
+    { kw: 'dâu tây', seasons: ['Xuân', 'Đông'] },
+    { kw: 'mận', seasons: ['Hè'] },
+    { kw: 'chè', seasons: ['Xuân', 'Hè', 'Thu'] },
+    { kw: 'dứa', seasons: ['Xuân', 'Hè'] },
+    { kw: 'nhãn', seasons: ['Hè'] },
+    { kw: 'bưởi', seasons: ['Thu', 'Đông'] },
+    { kw: 'quất', seasons: ['Đông', 'Xuân'] },
+    { kw: 'măng', seasons: ['Xuân', 'Hè'] },
+    { kw: 'bánh phu thê', seasons: ['Xuân', 'Hè', 'Thu', 'Đông'] }
+  ];
+
+  // Xác định mùa hiện tại mặc định theo tháng
+  function getDefaultSeason() {
+    const m = new Date().getMonth() + 1;
+    if (m >= 2 && m <= 4) return 'Xuân';
+    if (m >= 5 && m <= 7) return 'Hè';
+    if (m >= 8 && m <= 10) return 'Thu';
+    return 'Đông';
+  }
+  window.__mapSeason = getDefaultSeason();
+
+  function productHasSeason(prodName, provinceName, season) {
+    if (!season || season === 'ALL') return true;
+    const norm = s => (s || '').toLowerCase().normalize('NFC');
+    const pLow = norm(prodName);
+
+    // 1. Ưu tiên kiểm tra theo bảng mùa vụ chuẩn của nông sản
+    for (const rule of PROD_SEASONS) {
+      if (pLow.includes(rule.kw)) {
+        return rule.seasons.includes(season);
+      }
+    }
+
+    // 2. Dự phòng: kiểm tra dữ liệu tour (IT) của tỉnh đó
+    if (typeof IT !== 'undefined') {
+      const tours = IT.filter(x => x.k === 't' && (!provinceName || x.pv === provinceName));
+      const matched = tours.filter(t => (t.pd || []).some(pd => norm(pd).includes(pLow) || pLow.includes(norm(pd))));
+      if (matched.length) {
+        return matched.some(t => {
+          if (t.sa && t.sa[season]) return t.sa[season][0] === 'hv';
+          if (Array.isArray(t.se) && t.se.length) return t.se.includes(season);
+          return true;
+        });
+      }
+    }
+    return false;
+  }
+
+  function styleMapChips() {
+    const mapEl = document.querySelector('.map');
+    if (!mapEl) return;
+
+    // Chèn thanh chọn mùa ngay trên bản đồ nếu chưa có
+    // if (!document.getElementById('f2hMapSeBar')) {
+    //   const bar = document.createElement('div');
+    //   bar.className = 'map-se-bar';
+    //   bar.id = 'f2hMapSeBar';
+    //   const opts = [
+    //     ['Xuân', 'Mùa Xuân'],
+    //     ['Hè', 'Mùa Hè'],
+    //     ['Thu', 'Mùa Thu'],
+    //     ['Đông', 'Mùa Đông'],
+    //     ['ALL', 'Tất cả mùa']
+    //   ];
+    //   bar.innerHTML = `
+    //     <b>Mùa đang xem:</b>
+    //     ${opts.map(([v, l]) => `<button type="button" class="map-se-btn${window.__mapSeason === v ? ' on' : ''}" data-mse="${v}">${l}</button>`).join('')}
+    //     <span class="map-se-note">Nông sản đúng mùa sẽ được làm đậm · Không có mùa này sẽ xám đi</span>
+    //   `;
+    //   bar.addEventListener('click', e => {
+    //     const b = e.target.closest('.map-se-btn');
+    //     if (!b) return;
+    //     window.__mapSeason = b.dataset.mse;
+    //     bar.querySelectorAll('.map-se-btn').forEach(x => x.classList.toggle('on', x === b));
+    //     styleMapChips();
+    //   });
+    //   mapEl.parentElement.insertBefore(bar, mapEl);
+    // }
+
+    // Tô highlight / làm xám từng chip trong thẻ .hc và bảng .pn
+    const hc = document.getElementById('hc');
+    const pvName = hc ? (hc.querySelector('b')?.textContent || '').trim() : '';
+    mapEl.querySelectorAll('.hc .chip, .pn .chip').forEach(chip => {
+      const txt = chip.textContent.trim();
+      chip.classList.remove('se-hi', 'se-off');
+      if (window.__mapSeason === 'ALL') return;
+      const ok = productHasSeason(txt, pvName, window.__mapSeason);
+      chip.classList.add(ok ? 'se-hi' : 'se-off');
+      chip.title = ok
+        ? `Có thông tin nông sản vào mùa ${window.__mapSeason}`
+        : `Mùa ${window.__mapSeason} hiện không có nông sản này`;
+    });
+  }
+
+  /* ===== C. ĐỔI THỨ TỰ TRANG CHỦ & LƯU KHỐI NÔNG SẢN MÙA NÀY CHO KHO VIDEO ===== */
+  let savedSeasonalHtml = '';
+
+  if (typeof R !== 'undefined' && typeof R.home === 'function') {
+    const _prevHome = R.home;
+    R.home = function () {
+      const raw = _prevHome();
+      const box = document.createElement('div');
+      box.innerHTML = raw;
+
+      const children = [...box.children];
+      let heroEl = null, statsEl = null, mapSecEl = null, featEl = null,
+          budgetEl = null, guideEl = null, reviewEl = null;
+      const others = [];
+
+      children.forEach(el => {
+        if (el.classList.contains('hero')) {
+          heroEl = el;
+        } else if (el.classList.contains('stx')) {
+          statsEl = el;
+        } else if (el.classList.contains('sp-sec') || el.querySelector('#sp-acc')) {
+          // Lưu lại khối Nông sản nổi bật của mùa này để đưa vào Kho Video
+          savedSeasonalHtml = el.outerHTML;
+        } else if (el.querySelector('.map')) {
+          mapSecEl = el;
+        } else if (el.classList.contains('ft-sec') || el.querySelector('.ft-card')) {
+          featEl = el;
+        } else if (el.querySelector('.bcr, .cr, .bvp')) {
+          budgetEl = el;
+        } else if (el.querySelector('.gcards')) {
+          guideEl = el;
+        } else if (el.classList.contains('home-rv')) {
+          reviewEl = el;
+        } else {
+          others.push(el);
+        }
+      });
+
+      const modelWrap = document.createElement('div');
+      modelWrap.innerHTML = buildModelsShowcaseHtml();
+      const modelEl = modelWrap.firstElementChild;
+
+      // Thứ tự mới: Hero -> (Thống kê) -> Bản đồ -> Tour nổi bật -> Giới thiệu mô hình -> Chuyến đi tiết kiệm -> Cẩm nang -> Đánh giá
+      const ordered = [
+        heroEl,
+        statsEl,
+        mapSecEl,
+        featEl,
+        modelEl,
+        budgetEl,
+        guideEl,
+        reviewEl,
+        ...others
+      ].filter(Boolean);
+
+      return ordered.map(el => el.outerHTML).join('');
+    };
+  }
+
+  /* ===== D. CHÈN NÔNG SẢN NỔI BẬT CỦA MÙA NÀY VÀO KHO VIDEO (GIỮ HIỆU ỨNG ACCORDION) ===== */
+  function injectSeasonalIntoVideoLib() {
+    const vlBody = document.getElementById('f2hVlBody');
+    if (!vlBody || !savedSeasonalHtml) return;
+    // Chỉ chèn khi đang ở màn hình danh sách phát (.f2h-pl-grid) và chưa chèn
+    const grid = vlBody.querySelector('.f2h-pl-grid');
+    if (grid && !vlBody.querySelector('.sp-sec')) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = savedSeasonalHtml;
+      const sp = tmp.firstElementChild;
+      if (sp) {
+        sp.classList.add('in');
+        vlBody.insertBefore(sp, grid);
+      }
+    }
+  }
+
+  // Theo dõi DOM để tự áp dụng màu mùa trên bản đồ & chèn vào Kho Video
+  const obs = new MutationObserver(() => {
+    styleMapChips();
+    injectSeasonalIntoVideoLib();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+
+  // Render lại ngay nếu trang hiện tại đang là trang chủ
+  setTimeout(() => {
+    if ((!location.hash || location.hash === '#home') && typeof route === 'function') {
+      route();
+    }
+    styleMapChips();
+  }, 120);
+})();
+</script>
+<!-- ===== END GẦN MVP ===== -->
+
+<!-- ===== V32: GIAO DIỆN TRANG CÁ NHÂN DASHBOARD & THÔNG BÁO NHẢY HOÀN TIỀN ===== -->
+<style id="f2h-v32-css">
+/* Khung tổng thể Dashboard giống mẫu cổng thông tin */
+.f2h-dash-wrap{max-width:1240px;margin:0 auto;padding:24px 18px 48px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.f2h-dash-side{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px 12px;position:sticky;top:92px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.f2h-side-grp{font:700 11px/1.2 var(--fs);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);padding:12px 12px 6px}
+.f2h-side-grp:first-child{padding-top:4px}
+.f2h-side-btn{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:transparent;color:var(--fg);font:500 14px/1.3 var(--fs);border-radius:10px;cursor:pointer;text-align:left;transition:background .18s,color .18s}
+.f2h-side-btn:hover,.f2h-side-btn.on{background:#e8f5e9;color:#1B4332;font-weight:600}
+.f2h-side-btn .f2h-bdg{margin-left:auto;background:#dc2626;color:#fff;font:700 11px/1 var(--fs);padding:3px 7px;border-radius:999px}
+.f2h-side-btn.danger{color:#c8321f}
+.f2h-side-btn.danger:hover{background:#fee2e2;color:#b91c1c}
+:root[data-theme=dark] .f2h-side-btn:hover,:root[data-theme=dark] .f2h-side-btn.on{background:#263d2b;color:#cfe8b0}
+
+/* Cột nội dung chính */
+.f2h-dash-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+/* Banner chào mừng gradient trên cùng */
+.f2h-hero-bar{background:linear-gradient(105deg,#155e49 0%,#1f7a5c 52%,#2ca577 100%);color:#fff;border-radius:18px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:0 10px 26px rgba(21,94,73,.22)}
+.f2h-hero-left{display:flex;align-items:center;gap:16px;min-width:0}
+.f2h-avatar{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.65);display:grid;place-items:center;font:700 24px var(--fh);color:#fff;flex:none}
+.f2h-hero-info h2{margin:0 0 8px;font:700 24px/1.25 var(--fh);color:#fff}
+.f2h-hero-pills{display:flex;flex-wrap:wrap;gap:6px}
+.f2h-hero-pills span{background:rgba(255,255,255,.18);backdrop-filter:blur(4px);padding:4px 10px;border-radius:999px;font:500 12px/1.3 var(--fs);color:#f3faf6}
+.f2h-hero-acts{display:flex;gap:10px;flex-wrap:wrap}
+.f2h-hbtn{border:0;border-radius:10px;padding:10px 16px;font:600 13px var(--fs);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .15s,filter .15s}
+.f2h-hbtn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.f2h-hbtn.glass{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.f2h-hbtn.solid{background:#fff;color:#155e49}
+
+/* Hàng 4 thẻ KPI có viền màu bên trái */
+.f2h-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.f2h-kpi{background:var(--cd);border:1px solid var(--ln);border-left:4px solid #1B4332;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.04);transition:transform .18s,box-shadow .18s}
+.f2h-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.f2h-kpi.k-notif{border-left-color:#2563eb}
+.f2h-kpi.k-tour{border-left-color:#d97706}
+.f2h-kpi.k-journey{border-left-color:#059669}
+.f2h-kpi.k-fav{border-left-color:#e11d48}
+.f2h-kpi-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.k-notif .f2h-kpi-ic{background:#eff6ff;color:#2563eb}
+.k-tour .f2h-kpi-ic{background:#fef3c7;color:#d97706}
+.k-journey .f2h-kpi-ic{background:#ecfdf5;color:#059669}
+.k-fav .f2h-kpi-ic{background:#fff1f2;color:#e11d48}
+.f2h-kpi b{display:block;font:700 20px/1.15 var(--fs);color:var(--fg)}
+.f2h-kpi small{display:block;font:500 12px/1.3 var(--fs);color:var(--sub);margin-top:2px}
+
+/* Các khung riêng biệt (Boxed Cards) */
+.f2h-box{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:20px 22px;box-shadow:0 4px 16px rgba(0,0,0,.04);scroll-margin-top:96px}
+.f2h-box-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--ln)}
+.f2h-box-ttl{display:flex;align-items:center;gap:10px}
+.f2h-box-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
+.f2h-box-ttl h3{margin:0;font:700 18px/1.25 var(--fh);color:var(--h1)}
+.f2h-box-ttl small{display:block;font:400 12px var(--fs);color:var(--sub)}
+.f2h-box-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Lưới 2 cột cho các khung nhỏ */
+.f2h-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* Thẻ thông báo hoàn tiền nổi bật trong khung Thông báo */
+.f2h-notif-item{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--bg);transition:border-color .15s}
+.f2h-notif-item.unread{border-left:4px solid #2563eb;background:var(--cd)}
+.f2h-notif-item.refund{border:1px solid #fca5a5;border-left:4px solid #dc2626;background:#fef2f2}
+:root[data-theme=dark] .f2h-notif-item.refund{background:#2d1b1b;border-color:#7f1d1d}
+.f2h-notif-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.f2h-notif-tag{display:inline-block;padding:2px 8px;border-radius:999px;font:700 11px var(--fs);background:#fee2e2;color:#b91c1c}
+.f2h-notif-tag.need{background:#fef3c7;color:#92400e}
+
+/* Danh sách yêu thích gọn trong khung */
+.f2h-fav-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.f2h-fav-mini{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.f2h-fav-mini img{width:100%;height:110px;object-fit:cover;display:block}
+.f2h-fav-mini-b{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.f2h-fav-mini-b b{font:600 14px/1.35 var(--fs);color:var(--fg)}
+.f2h-fav-mini-b small{color:var(--sub);font-size:12px}
+
+/* Khung hồ sơ dạng bảng giống ảnh mẫu */
+.f2h-prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f2h-prof-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--ln);font-size:14px}
+.f2h-prof-row span{color:var(--sub)}
+.f2h-prof-row b{color:var(--fg)}
+
+/* ===== THÔNG BÁO NHẢY (FLOATING TOAST) HOÀN TIỀN ===== */
+.f2h-toast-stack{position:fixed;top:86px;right:18px;z-index:95;display:flex;flex-direction:column;gap:10px;max-width:390px;width:calc(100vw - 36px);pointer-events:none}
+.f2h-toast{pointer-events:auto;background:#fff;color:#1f2937;border:1px solid #fca5a5;border-left:5px solid #dc2626;border-radius:14px;padding:14px 16px;box-shadow:0 16px 36px rgba(0,0,0,.22);animation:f2hToastIn .38s cubic-bezier(.2,.8,.2,1) both;position:relative}
+.f2h-toast.need{border-color:#fcd34d;border-left-color:#d97706}
+:root[data-theme=dark] .f2h-toast{background:#222a1f;color:#f1e9d6}
+@keyframes f2hToastIn{from{opacity:0;transform:translateX(44px) scale(.96)}to{opacity:1;transform:none}}
+.f2h-toast-hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding-right:22px}
+.f2h-toast-hd b{font:700 14px/1.3 var(--fs);color:#b91c1c}
+.f2h-toast.need .f2h-toast-hd b{color:#b45309}
+.f2h-toast p{margin:0 0 10px;font:400 13px/1.5 var(--fs)}
+.f2h-toast-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;color:#6b7280;cursor:pointer;line-height:1}
+.f2h-toast-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== MODAL ĐƠN / QUYẾT ĐỊNH HOÀN TIỀN CHI TIẾT ===== */
+.f2h-rf-wrap{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:100;display:grid;place-items:center;padding:16px}
+.f2h-rf-card{background:var(--cd);color:var(--fg);border-radius:18px;max-width:660px;width:100%;max-height:90vh;overflow:auto;padding:24px 26px;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.f2h-rf-banner{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.f2h-rf-banner.need{background:linear-gradient(135deg,#b45309,#d97706)}
+.f2h-rf-banner h3{margin:0 0 4px;font:700 20px var(--fh);color:#fff}
+.f2h-rf-banner p{margin:0;font-size:13px;opacity:.92}
+.f2h-rf-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.f2h-rf-tbl td{padding:8px 10px;border-bottom:1px solid var(--ln)}
+.f2h-rf-tbl td:first-child{color:var(--sub);width:40%}
+.f2h-rf-tbl td:last-child{font-weight:600}
+.f2h-rf-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.f2h-rf-tabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);font:600 13px var(--fs);cursor:pointer}
+.f2h-rf-tabs button.on{background:#1B4332;color:#fff;border-color:#1B4332}
+
+@media(max-width:960px){
+  .f2h-dash-wrap{grid-template-columns:1fr}
+  .f2h-dash-side{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+  .f2h-side-grp{display:none}
+  .f2h-side-btn{width:auto;padding:8px 12px}
+  .f2h-kpi-row{grid-template-columns:1fr 1fr}
+  .f2h-grid-2,.f2h-prof-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .f2h-kpi-row{grid-template-columns:1fr}
+}
+</style>
+
+<script id="f2h-v32-js">
+(()=>{
+  /* 1. Dữ liệu mẫu đơn hoàn tiền (2 trường hợp: Thiên tai bất ngờ & Không đáp ứng nhu cầu) */
+  const REFUND_SAMPLES = {
+    disaster: {
+      type: 'disaster',
+      code: 'HT-F2H-20261213',
+      bookingCode: 'F2H-MC8821',
+      title: 'THÔNG BÁO HOÀN TIỀN 100% DO THIÊN TAI BẤT NGỜ',
+      shortTitle: 'Hoàn tiền 100% — Thiên tai bất ngờ tại Mộc Châu',
+      tourName: 'Tour Trải Nghiệm Hái Mận Nà Ka & Tham Quan Nông Trại Sơn La',
+      farmName: 'Thung lũng Mận Nà Ka — Mộc Châu, Sơn La',
+      reasonLabel: 'Thiên tai bất ngờ (Bất khả kháng)',
+      reasonDetail: 'Do xuất hiện mưa đá và sạt lở cục bộ bất ngờ trên tuyến đường vào thung lũng Nà Ka, Ban quản lý Farm2hand cùng chủ nông trại quyết định tạm dừng lịch khởi hành để đảm bảo an toàn tuyệt đối cho quý khách.',
+      amount: '1.250.000 đ (Hoàn 100%)',
+      method: 'Chuyển khoản về tài khoản gốc / Ví đã thanh toán',
+      eta: 'Trong vòng 24 – 48 giờ làm việc',
+      status: 'Đã duyệt hoàn tiền tự động',
+      time: 'Vừa xong'
+    },
+    need: {
+      type: 'need',
+      code: 'HT-F2H-20261214',
+      bookingCode: 'F2H-CM4410',
+      title: 'THÔNG BÁO HOÀN TIỀN DO CHƯA ĐÁP ỨNG NHU CẦU KHÁCH HÀNG',
+      shortTitle: 'Hoàn tiền — Dịch vụ chưa đáp ứng nhu cầu khách hàng',
+      tourName: 'Tour Gieo Trồng Dâu Tây & Nghỉ Dưỡng Chimi Farm Mộc Châu',
+      farmName: 'Chimi Farm Mộc Châu — Sơn La',
+      reasonLabel: 'Không đáp ứng được nhu cầu / kỳ vọng của khách hàng',
+      reasonDetail: 'Farm2hand ghi nhận phản hồi của quý khách về việc diện tích luống trải nghiệm và lịch hoạt động thực tế chưa đúng như nhu cầu đã đăng ký ban đầu. Theo chính sách bảo vệ quyền lợi khách hàng, hệ thống đã phê duyệt hoàn tiền cho đơn này.',
+      amount: '890.000 đ (Hoàn 100% giá trị gói)',
+      method: 'Chuyển khoản ngân hàng hoặc đổi sang Voucher +15%',
+      eta: 'Trong vòng 1 – 3 ngày làm việc',
+      status: 'Đang giải ngân hoàn tiền',
+      time: '5 phút trước'
+    }
+  };
+
+  /* Đảm bảo container cho thông báo nhảy (toast) luôn sẵn sàng */
+  function getToastStack(){
+    let st = document.getElementById('f2hToastStack');
+    if(!st){
+      st = document.createElement('div');
+      st.id = 'f2hToastStack';
+      st.className = 'f2h-toast-stack';
+      st.setAttribute('aria-live','polite');
+      document.body.appendChild(st);
+    }
+    return st;
+  }
+
+  /* 2. Hàm hiển thị Thông báo nhảy (Popup Toast) hoàn tiền */
+  window.f2hShowRefundToast = function(kind = 'disaster'){
+    const d = REFUND_SAMPLES[kind] || REFUND_SAMPLES.disaster;
+    const st = getToastStack();
+    const el = document.createElement('div');
+    el.className = 'f2h-toast' + (kind === 'need' ? ' need' : '');
+    el.innerHTML = `
+      <button type="button" class="f2h-toast-x" aria-label="Đóng">&times;</button>
+      <div class="f2h-toast-hd">
+        <span>${kind === 'disaster' ? '⛈️' : '🛡️'}</span>
+        <b>${esc(d.shortTitle)}</b>
+      </div>
+      <p>Đơn <b>${esc(d.bookingCode)}</b> (${esc(d.tourName)}) đã được duyệt hoàn <b>${esc(d.amount)}</b>. Bấm xem chi tiết đơn hoàn tiền.</p>
+      <div class="f2h-toast-acts">
+        <button type="button" class="btn r s" data-open-refund="${kind}">Xem đơn hoàn tiền</button>
+        <button type="button" class="btn s" data-close-toast>Để sau</button>
+      </div>
+    `;
+    el.querySelector('.f2h-toast-x').onclick = () => el.remove();
+    el.querySelector('[data-close-toast]').onclick = () => el.remove();
+    st.prepend(el);
+    setTimeout(()=>{ if(el.isConnected) el.remove(); }, 12000);
+  };
+
+  /* 3. Hàm mở Modal chi tiết Đơn hoàn tiền */
+  window.f2hOpenRefundModal = function(kind = 'disaster'){
+    const old = document.getElementById('f2hRefundModal');
+    if(old) old.remove();
+    const u = (typeof sg==='function' && typeof me!=='undefined' && me)
+      ? (sg('vat_u',[]).find(x=>x.email==me) || {}) : {};
+    const custName = u.name || 'Nguyễn Huy Hoàng';
+    const custPhone = u.phone || '0375406195';
+    const custEmail = (typeof me!=='undefined' && me) ? me : 'khachhang@farm2hand.vn';
+
+    const wrap = document.createElement('div');
+    wrap.id = 'f2hRefundModal';
+    wrap.className = 'f2h-rf-wrap';
+
+    function renderInner(k){
+      const d = REFUND_SAMPLES[k] || REFUND_SAMPLES.disaster;
+      wrap.innerHTML = `
+        <div class="f2h-rf-card" role="dialog" aria-modal="true" aria-label="Đơn thông báo hoàn tiền">
+          <button type="button" class="cl" id="f2hRfClose" aria-label="Đóng">&times;</button>
+          <div class="f2h-rf-tabs">
+            <button type="button" class="${k==='disaster'?'on':''}" data-rf-tab="disaster">⛈️ Mẫu 1: Do thiên tai bất ngờ</button>
+            <button type="button" class="${k==='need'?'on':''}" data-rf-tab="need">🛡️ Mẫu 2: Không đáp ứng nhu cầu</button>
+          </div>
+          <div class="f2h-rf-banner ${k==='need'?'need':''}">
+            <h3>${esc(d.title)}</h3>
+            <p>Mã đơn hoàn tiền: <b>${esc(d.code)}</b> · Trạng thái: <b>${esc(d.status)}</b></p>
+          </div>
+          <table class="f2h-rf-tbl">
+            <tr><td>Khách hàng</td><td>${esc(custName)} (${esc(custPhone)})</td></tr>
+            <tr><td>Email nhận thông báo</td><td>${esc(custEmail)}</td></tr>
+            <tr><td>Mã đặt tour</td><td>${esc(d.bookingCode)}</td></tr>
+            <tr><td>Tour / Nông trại</td><td>${esc(d.tourName)}<br><small class="mut">${esc(d.farmName)}</small></td></tr>
+            <tr><td>Lý do hoàn tiền</td><td>${esc(d.reasonLabel)}</td></tr>
+            <tr><td>Số tiền hoàn lại</td><td style="color:#c8321f;font-size:16px">${esc(d.amount)}</td></tr>
+            <tr><td>Phương thức hoàn</td><td>${esc(d.method)}</td></tr>
+            <tr><td>Thời gian dự kiến</td><td>${esc(d.eta)}</td></tr>
+          </table>
+          <div class="ib ${k==='disaster'?'warn':''}">
+            <h4>Nội dung xác nhận từ Farm2hand</h4>
+            <p>${esc(d.reasonDetail)}</p>
+          </div>
+          <div class="acts" style="margin-top:16px">
+            <button type="button" class="btn" id="f2hRfConfirm">✓ Xác nhận đã nhận thông báo</button>
+            <button type="button" class="btn r" id="f2hRfClose2">Đóng</button>
+          </div>
+        </div>
+      `;
+      wrap.querySelector('#f2hRfClose').onclick = () => wrap.remove();
+      wrap.querySelector('#f2hRfClose2').onclick = () => wrap.remove();
+      wrap.querySelector('#f2hRfConfirm').onclick = () => {
+        if(typeof nt === 'function' && typeof me !== 'undefined' && me){
+          nt('Bạn đã xác nhận đơn hoàn tiền ' + d.code + ' (' + d.reasonLabel + ') — ' + d.amount + '.');
+        }
+        wrap.remove();
+        if(location.hash === '#account' && typeof route === 'function') route();
+      };
+      wrap.querySelectorAll('[data-rf-tab]').forEach(btn=>{
+        btn.onclick = () => renderInner(btn.dataset.rfTab);
+      });
+    }
+
+    renderInner(kind);
+    wrap.addEventListener('click', e => { if(e.target === wrap) wrap.remove(); });
+    document.body.appendChild(wrap);
+  };
+
+  /* 4. Render Trang Cá Nhân theo giao diện Dashboard đóng khung riêng */
+  function renderAccountDashboard(){
+    const u = sg('vat_u',[]).find(x=>x.email==me) || {name:'Thành viên Farm2hand', phone:'Chưa cập nhật'};
+    const bks = sg('vat_bk',[]).filter(b=>b.user==me);
+    const ns = sg('vat_nt',[]).filter(n=>n.u==me);
+    const unreadCnt = ns.filter(n=>!n.r).length + 2; // +2 thông báo hoàn tiền mẫu
+    const fIds = favs();
+    const favItems = IT.filter(i=>fIds.includes(i.id));
+    const trList = sg('vat_tr',[]).filter(x=>x.user==me);
+    const mfjBks = bks.filter(b=>b.mfj || +b.mdl===3);
+    const journeyCount = Math.max(trList.length, mfjBks.length);
+    const initials = (u.name || 'F2H').trim().split(/\s+/).slice(-2).map(w=>w[0]).join('').toUpperCase();
+
+    return `
+    <div class="f2h-dash-wrap">
+      <!-- SIDEBAR TRÁI -->
+      <aside class="f2h-dash-side" aria-label="Menu trang cá nhân">
+        <div class="f2h-side-grp">Tổng quan</div>
+        <button type="button" class="f2h-side-btn on" data-dash-go="dashTop">🏠 Tổng quan cá nhân</button>
+
+        <div class="f2h-side-grp">Khu vực của tôi</div>
+        <button type="button" class="f2h-side-btn" data-dash-go="boxTour">🧳 Tour của tôi <span class="f2h-bdg" style="background:#d97706">${bks.length}</span></button>
+        <button type="button" class="f2h-side-btn" data-dash-go="boxNotif">🔔 Thông báo <span class="f2h-bdg">${unreadCnt}</span></button>
+        <button type="button" class="f2h-side-btn" data-dash-go="boxJourney">🌱 My Farm Journey</button>
+        <button type="button" class="f2h-side-btn" data-dash-go="boxFav">❤️ Mục yêu thích <span class="f2h-bdg" style="background:#e11d48">${favItems.length}</span></button>
+
+        <div class="f2h-side-grp">Tài khoản</div>
+        <button type="button" class="f2h-side-btn" data-dash-go="boxProfile">👤 Hồ sơ cá nhân</button>
+        <button type="button" class="f2h-side-btn danger" data-lo>🚪 Đăng xuất</button>
+      </aside>
+
+      <!-- NỘI DUNG CHÍNH BÊN PHẢI -->
+      <div class="f2h-dash-main" id="dashTop">
+        <!-- Banner chào mừng -->
+        <div class="f2h-hero-bar">
+          <div class="f2h-hero-left">
+            <div class="f2h-avatar">${esc(initials)}</div>
+            <div class="f2h-hero-info">
+              <h2>Xin chào, ${esc(u.name || 'Bạn')}</h2>
+              <div class="f2h-hero-pills">
+                <span>Email: ${esc(me)}</span>
+                <span>SĐT: ${esc(u.phone || 'Chưa cập nhật')}</span>
+                <span>Hạng: Nông dân trải nghiệm</span>
+              </div>
+            </div>
+          </div>
+          <div class="f2h-hero-acts">
+            <button type="button" class="f2h-hbtn glass" data-dash-go="boxProfile">✏️ Cập nhật hồ sơ</button>
+            <button type="button" class="f2h-hbtn solid" data-test-toast="disaster">🔔 Thử thông báo hoàn tiền</button>
+          </div>
+        </div>
+
+        <!-- 4 Thẻ thống kê nhanh -->
+        <div class="f2h-kpi-row">
+          <div class="f2h-kpi k-notif" data-dash-go="boxNotif">
+            <div class="f2h-kpi-ic">🔔</div>
+            <div><b>${unreadCnt}</b><small>Thông báo mới</small></div>
+          </div>
+          <div class="f2h-kpi k-tour" data-dash-go="boxTour">
+            <div class="f2h-kpi-ic">🧳</div>
+            <div><b>${bks.length} Tour</b><small>Đơn tour đã đặt</small></div>
+          </div>
+          <div class="f2h-kpi k-journey" data-dash-go="boxJourney">
+            <div class="f2h-kpi-ic">🌱</div>
+            <div><b>${journeyCount} Luống</b><small>My Farm Journey</small></div>
+          </div>
+          <div class="f2h-kpi k-fav" data-dash-go="boxFav">
+            <div class="f2h-kpi-ic">❤️</div>
+            <div><b>${favItems.length} Mục</b><small>Tour & Farm yêu thích</small></div>
+          </div>
+        </div>
+
+        <!-- KHUNG 1: TOUR CỦA TÔI -->
+        <section class="f2h-box" id="boxTour">
+          <div class="f2h-box-hd">
+            <div class="f2h-box-ttl">
+              <div class="f2h-box-ic" style="background:#fef3c7;color:#d97706">🧳</div>
+              <div>
+                <h3>Tour của tôi</h3>
+                <small>Quản lý đơn đặt tour, trạng thái xác nhận và lưu ý trước chuyến đi</small>
+              </div>
+            </div>
+            <div class="f2h-box-acts">
+              <a class="btn s" href="#tours">+ Đặt thêm tour</a>
+            </div>
+          </div>
+          <div>
+            ${bks.length ? bks.map(b=>bkc(b)+'<details style="margin-bottom:10px"><summary><small>Thông tin cần lưu ý trước chuyến đi</small></summary>'+tripInfo(b)+'</details>').join('')
+              : `<div class="ib"><p>Bạn chưa có đơn đặt tour nào trong tài khoản này. Khám phá ngay các hành trình nông sản Sơn La – Mộc Châu!</p><a class="btn s" href="#tours">Xem danh sách Tour</a></div>`}
+          </div>
+        </section>
+
+        <!-- KHUNG 2: THÔNG BÁO & ĐƠN HOÀN TIỀN -->
+        <section class="f2h-box" id="boxNotif">
+          <div class="f2h-box-hd">
+            <div class="f2h-box-ttl">
+              <div class="f2h-box-ic" style="background:#eff6ff;color:#2563eb">🔔</div>
+              <div>
+                <h3>Thông báo &amp; Hoàn tiền</h3>
+                <small>Cập nhật trạng thái tour, nhắc lịch và quyết định hoàn tiền khẩn cấp</small>
+              </div>
+            </div>
+            <div class="f2h-box-acts">
+              <button type="button" class="btn s" data-test-toast="disaster">⛈️ Demo nhảy: Thiên tai</button>
+              <button type="button" class="btn s" data-test-toast="need">🛡️ Demo nhảy: Nhu cầu</button>
+              <button type="button" class="btn s" data-nr>Đánh dấu đã đọc</button>
+            </div>
+          </div>
+
+          <!-- 2 mẫu thông báo hoàn tiền đóng gói sẵn để dễ xem/demo -->
+          <div class="f2h-notif-item refund">
+            <div class="f2h-notif-top">
+              <span class="f2h-notif-tag">⛈️ HOÀN TIỀN 100% · THIÊN TAI BẤT NGỜ</span>
+              <small class="mut">${REFUND_SAMPLES.disaster.time}</small>
+            </div>
+            <p style="margin:6px 0"><b>${esc(REFUND_SAMPLES.disaster.code)}</b> — ${esc(REFUND_SAMPLES.disaster.reasonDetail)}</p>
+            <button type="button" class="btn r s" data-open-refund="disaster">Xem chi tiết đơn hoàn tiền</button>
+          </div>
+
+          <div class="f2h-notif-item refund" style="border-left-color:#d97706;border-color:#fcd34d">
+            <div class="f2h-notif-top">
+              <span class="f2h-notif-tag need">🛡️ HOÀN TIỀN · KHÔNG ĐÁP ỨNG NHU CẦU</span>
+              <small class="mut">${REFUND_SAMPLES.need.time}</small>
+            </div>
+            <p style="margin:6px 0"><b>${esc(REFUND_SAMPLES.need.code)}</b> — ${esc(REFUND_SAMPLES.need.reasonDetail)}</p>
+            <button type="button" class="btn s" data-open-refund="need">Xem chi tiết đơn hoàn tiền</button>
+          </div>
+
+          <!-- Danh sách thông báo thực từ localStorage -->
+          ${ns.length ? ns.map(n=>`
+            <div class="f2h-notif-item ${n.r?'':'unread'}">
+              <div class="f2h-notif-top">
+                <b>${n.r?'Thông báo':'● Thông báo mới'}</b>
+                <small class="mut">${new Date(n.t).toLocaleString('vi-VN')}</small>
+              </div>
+              <p style="margin:4px 0 0">${esc(n.tx)}</p>
+            </div>
+          `).join('') : '<p class="mut" style="margin:8px 0 0">Chưa có thêm thông báo hệ thống nào khác.</p>'}
+        </section>
+
+        <!-- LƯỚI 2 KHUNG: MY FARM JOURNEY + MỤC YÊU THÍCH -->
+        <div class="f2h-grid-2">
+          <!-- KHUNG 3: MY FARM JOURNEY -->
+          <section class="f2h-box" id="boxJourney">
+            <div class="f2h-box-hd">
+              <div class="f2h-box-ttl">
+                <div class="f2h-box-ic" style="background:#ecfdf5;color:#059669">🌱</div>
+                <div>
+                  <h3>My Farm Journey</h3>
+                  <small>Theo dõi luống cây, Live Cam &amp; Nhật ký Photobooth</small>
+                </div>
+              </div>
+              <a class="btn s" href="#journey">Mở Journey →</a>
+            </div>
+            ${trList.length ? trList.map(x=>`
+              <div class="ib">
+                <h4>${esc(x.prod)} · <span class="chip">${esc(x.status)}</span></h4>
+                <p>Mã theo dõi: <b>${esc(x.id)}</b> · Bắt đầu: ${esc(x.start)}</p>
+                <a class="btn s" href="#journey">Xem tiến độ cây trồng</a>
+              </div>
+            `).join('') : `
+              <div class="ib">
+                <h4>Khu vườn số của bạn</h4>
+                <p>Theo dõi quá trình sinh trưởng nông sản, xem camera trực tiếp và lưu ảnh kỷ niệm tại My Farm Journey.</p>
+                <a class="btn s" href="#journey">Truy cập My Farm Journey</a>
+              </div>
+            `}
+          </section>
+
+          <!-- KHUNG 4: MỤC YÊU THÍCH -->
+          <section class="f2h-box" id="boxFav">
+            <div class="f2h-box-hd">
+              <div class="f2h-box-ttl">
+                <div class="f2h-box-ic" style="background:#fff1f2;color:#e11d48">❤️</div>
+                <div>
+                  <h3>Mục yêu thích</h3>
+                  <small>Các tour và nông trại bạn đã lưu (${favItems.length})</small>
+                </div>
+              </div>
+              <a class="btn s" href="#favorites">Xem tất cả →</a>
+            </div>
+            ${favItems.length ? `
+              <div class="f2h-fav-list">
+                ${favItems.slice(0,4).map(it=>`
+                  <div class="f2h-fav-mini">
+                    ${it.im ? `<img src="${it.im}" alt="${esc(it.n)}">` : ''}
+                    <div class="f2h-fav-mini-b">
+                      <b>${esc(it.n)}</b>
+                      <small>${esc(it.pv || 'Sơn La')} ${it.pr ? '· ' + mo(it.pr) : ''}</small>
+                      <a class="btn s" style="margin-top:6px;text-align:center" href="#${it.k=='t'?'t-'+it.id:it.id}">Xem chi tiết</a>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="ib">
+                <p>Bạn chưa lưu tour hoặc nông trại nào vào mục yêu thích. Hãy bấm biểu tượng ★ trên các thẻ tour/farm để lưu lại nhé.</p>
+                <a class="btn s" href="#tours">Khám phá ngay</a>
+              </div>
+            `}
+          </section>
+        </div>
+
+        <!-- KHUNG 5: HỒ SƠ CÁ NHÂN -->
+        <section class="f2h-box" id="boxProfile">
+          <div class="f2h-box-hd">
+            <div class="f2h-box-ttl">
+              <div class="f2h-box-ic" style="background:#f3f4f6;color:#374151">👤</div>
+              <div>
+                <h3>Hồ sơ cá nhân</h3>
+                <small>Thông tin liên hệ dùng để nhận vé tour và thông báo hoàn tiền</small>
+              </div>
+            </div>
+          </div>
+          <div class="f2h-prof-grid">
+            <div>
+              <div class="f2h-prof-row"><span>Họ và tên</span><b>${esc(u.name || '—')}</b></div>
+              <div class="f2h-prof-row"><span>Email</span><b>${esc(me)}</b></div>
+              <div class="f2h-prof-row"><span>Số điện thoại</span><b>${esc(u.phone || '—')}</b></div>
+              <div class="f2h-prof-row"><span>Trạng thái</span><b style="color:#059669">Đã xác thực</b></div>
+            </div>
+            <form id="ac" class="form" style="max-width:none">
+              <input name="name" value="${esc(u.name || '')}" placeholder="Họ và tên" required>
+              <input name="phone" value="${esc(u.phone || '')}" placeholder="Số điện thoại" required>
+              <input value="${esc(me)}" disabled>
+              <p class="err" id="msg"></p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn" type="submit">Lưu thay đổi</button>
+                <button type="button" class="btn r" data-lo>Đăng xuất</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>`;
+  }
+
+  /* 5. Gắn đè R.account khi đã đăng nhập (giữ nguyên màn hình đăng nhập/đăng ký khi chưa đăng nhập) */
+  const _prevAcctV32 = R.account;
+  let _shownAutoToast = false;
+  R.account = () => {
+    if(!me) return _prevAcctV32();
+    if(!_shownAutoToast){
+      _shownAutoToast = true;
+      setTimeout(()=> window.f2hShowRefundToast('disaster'), 650);
+    }
+    return renderAccountDashboard();
+  };
+
+  /* 6. Lắng nghe các thao tác click trong Dashboard & Thông báo nhảy */
+  document.addEventListener('click', e => {
+    const goBtn = e.target.closest('[data-dash-go]');
+    if(goBtn){
+      const targetId = goBtn.dataset.dashGo;
+      const targetEl = document.getElementById(targetId);
+      if(targetEl){
+        targetEl.scrollIntoView({behavior:'smooth', block:'start'});
+        document.querySelectorAll('.f2h-side-btn').forEach(b=>b.classList.remove('on'));
+        const sideMatch = document.querySelector(`.f2h-side-btn[data-dash-go="${targetId}"]`);
+        if(sideMatch) sideMatch.classList.add('on');
+      }
+      return;
+    }
+    const toastBtn = e.target.closest('[data-test-toast]');
+    if(toastBtn){
+      window.f2hShowRefundToast(toastBtn.dataset.testToast);
+      return;
+    }
+    const openRf = e.target.closest('[data-open-refund]');
+    if(openRf){
+      window.f2hOpenRefundModal(openRf.dataset.openRefund);
+      return;
+    }
+  });
+
+  /* Re-render nếu đang đứng sẵn ở trang #account */
+  setTimeout(()=>{
+    if(location.hash === '#account' && typeof route === 'function') route();
+  }, 150);
+})();
+</script>
+<!-- ===== END V32 ===== -->
+
 </body></html>
